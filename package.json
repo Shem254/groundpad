@@ -15,7 +15,19 @@
   "build": {
     "appId": "com.b10fhonix.groundpad",
     "productName": "Groundpad",
-    "files": ["index.html","style.css","app.js","main.js","manifest.json","sw.js"],
-    "win": { "target": "nsis" }
+    "files": [
+      "index.html",
+      "style.css",
+      "app.js",
+      "main.js",
+      "manifest.json",
+      "sw.js"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
   }
 }
