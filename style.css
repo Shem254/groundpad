@@ -1,0 +1,7 @@
+body{background:#0f0f12;color:#eee;font-family:Georgia,serif;margin:0}
+#bar{padding:12px 16px;background:#17171e;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{background:#e8d9a0;border:0;padding:8px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
+#title{width:90%;max-width:820px;display:block;margin:24px auto 0;background:transparent;border:0;outline:0;color:#e8d9a0;font-size:32px;font-family:Georgia}
+#editor{width:90%;max-width:820px;height:68vh;display:block;margin:16px auto;background:transparent;color:#eee;border:0;outline:0;font-size:20px;line-height:1.7;resize:none}
+footer{text-align:center;color:#888;padding:10px}
+body.focus #bar, body.focus footer{display:none}

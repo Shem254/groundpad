@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ground pad</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<header id="bar">
+  <strong>ground pad</strong>
+  <button onclick="newDoc()">New</button>
+  <button onclick="exportTxt()">Export .txt</button>
+  <button onclick="toggleFocus()">Focus</button>
+  <button id="installBtn" hidden>Download App</button>
+</header>
+
+<input id="title" placeholder="Title... After The Rain">
+<textarea id="editor" placeholder="Start writing..."></textarea>
+<footer><span id="count">0 words</span> | <span id="saved">Saved</span></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
