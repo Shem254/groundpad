@@ -1,6 +1,8 @@
 {
-  "name": "ground pad",
+  "name": "groundpad",
+  "productName": "Groundpad",
   "version": "1.0.0",
+  "description": "Groundpad writer",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -11,7 +13,9 @@
     "electron-builder": "^25.0.0"
   },
   "build": {
-    "appId": "com.ground.pad",
+    "appId": "com.b10fhonix.groundpad",
+    "productName": "Groundpad",
+    "files": ["index.html","style.css","app.js","main.js","manifest.json","sw.js"],
     "win": { "target": "nsis" }
   }
 }
