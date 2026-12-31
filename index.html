@@ -1,25 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ground pad</title>
+<title>Groundpad</title>
 <link rel="stylesheet" href="style.css">
-<link rel="manifest" href="manifest.json">
 </head>
 <body>
-<header id="bar">
-  <strong>ground pad</strong>
-  <button onclick="newDoc()">New</button>
-  <button onclick="exportTxt()">Export .txt</button>
-  <button onclick="toggleFocus()">Focus</button>
-  <button id="installBtn" hidden>Download App</button>
-</header>
+  <div id="toolbar">
+    <select id="fontName">
+      <option>Arial</option><option>Georgia</option><option>Times New Roman</option>
+      <option>Courier New</option><option>Verdana</option><option>Tahoma</option>
+      <option>Comic Sans MS</option><option>Impact</option>
+    </select>
+    <select id="fontSize">
+      <option value="2">Small</option><option value="3" selected>Normal</option>
+      <option value="4">Medium</option><option value="5">Large</option>
+      <option value="6">X-Large</option><option value="7">Huge</option>
+    </select>
+    <button data-cmd="bold"><b>B</b></button>
+    <button data-cmd="italic"><i>I</i></button>
+    <button data-cmd="underline"><u>U</u></button>
+    <button data-cmd="strikeThrough"><s>S</s></button>
+    <label title="Text color">🎨<input type="color" id="textColor" value="#000000"></label>
+    <label title="Highlight">🖍<input type="color" id="highlight" value="#ffff00"></label>
+    <button data-cmd="justifyLeft">⬅</button>
+    <button data-cmd="justifyCenter">↔</button>
+    <button data-cmd="justifyRight">➡</button>
+    <button data-cmd="insertUnorderedList">• List</button>
+    <button data-cmd="insertOrderedList">1. List</button>
+    <button data-cmd="removeFormat">🧹</button>
+    <button id="ideasBtn">🎵 Music</button>
+    <button id="saveBtn">💾 Save</button>
+  </div>
+  <div id="main">
+  <aside id="ideas" hidden>
+    <h3>🎵 Songs in my mind</h3>
+    <div id="ideaForm">
+      <input type="hidden" id="ideaType" value="music">
+      <input id="ideaInput" placeholder="Song name / artist...">
+      <button id="ideaAdd">+ Add name only</button>
+      <button id="musicFilesBtn">📂 Add from my library</button>
+      <input type="file" id="musicFiles" accept="audio/*" multiple hidden>
+    </div>
+    <input id="musicSearch" placeholder="🔍 Search my music...">
+    <select id="playMode">
+      <option value="shuffle">🔀 Shuffle</option>
+      <option value="loopAll">🔁 Loop All</option>
+      <option value="loopOne">🔂 Loop One</option>
+      <option value="off">⏹ Play Once</option>
+    </select>
+    <button id="ideaPick">🎲 Pick for me</button>
+    <div id="ideaPicked"></div>
+    <audio id="player" controls style="width:100%;margin:8px 0"></audio>
+    <div id="nowPlaying"></div>
+    
+    <div id="lyricsBox">
+      <button id="lyricsFetchBtn">🌐 Fetch lyrics for library song</button>
+      <button id="lyricsImportBtn">📝 Add lyrics (.lrc/.txt)</button>
+      <input type="file" id="lyricsFile" accept=".lrc,.txt" hidden>
+      <label style="font-size:13px"><input type="checkbox" id="lyricsToPad">
+        Write lyrics into pad</label>
+      <div id="lyricsNow">Play a library song, fetch its lyrics</div>
+    </div>
+    <ul id="ideaList"></ul>
+  <div id="onlinePanel">
+  <strong>🌐 Online Song + Lyrics</strong>
+  <div style="display:flex;gap:6px;margin:8px 0">
+    <input id="onlineQ" placeholder="Artist - Song title" style="flex:1;padding:8px;border:1px solid #ddd;border-radius:8px">
+    <button id="onlineSearch">Search</button>
+  </div>
+  <label style="font-size:13px"><input type="checkbox" id="onlineToPad"> Write lyrics into pad</label>
+  <div id="onlineResults"></div>
+  <audio id="onlinePlayer" controls style="width:100%;margin-top:8px"></audio>
+  <div id="onlineLyric">Search a song above</div>
+</div>
+  </aside>
+  <div id="pad" contenteditable="true"></div>
+  </div>
+  <div id="menu" hidden>
+    <div data-cmd="bold"><b>B</b> Bold</div>
+    <div data-cmd="italic"><i>I</i> Italic</div>
+    <div data-cmd="underline"><u>U</u> Underline</div>
+    <div data-cmd="strikeThrough"><s>S</s> Strikethrough</div>
+    <hr>
+    <div data-cmd="cut">✂ Cut</div>
+    <div data-cmd="copy">📋 Copy</div>
+    <div data-cmd="paste">📌 Paste</div>
+    <div data-cmd="selectAll">🔲 Select All</div>
+  </div>
+  <script src="app.js"></script>
 
-<input id="title" placeholder="Title... After The Rain">
-<textarea id="editor" placeholder="Start writing..."></textarea>
-<footer><span id="count">0 words</span> | <span id="saved">Saved</span></footer>
 
-<script src="app.js"></script>
+
 </body>
 </html>
